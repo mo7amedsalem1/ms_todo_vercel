@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Welcome to Your Tasks</h1>
+
+  <form action="/tasks/add" method="POST">
+    <input type="text" name="text" placeholder="New task..." required>
+    <button type="submit">Add Task</button>
+  </form>
+
+  <h2>Your Tasks:</h2>
+  <ul id="task-list"></ul>
+
+<button class="action-btn delete-btn" onclick="location.href='/tasks/delete-all'">Delete All Tasks</button>
+<button class="action-btn logout-btn" onclick="location.href='/auth/logout'">Logout</button>
+
+  <script>
+    async function loadTasks() {
+      const res = await fetch('/tasks/api/tasks');
+      const tasks = await res.json();
+
+      const list = document.getElementById('task-list');
+      list.innerHTML = '';
+
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.textContent = task.text;
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.onclick = () => {
+          location.href = `/tasks/delete/${task._id}`;
+        };
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>
